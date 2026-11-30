@@ -1,0 +1,10 @@
+# One fresh container per sample. No network: the agent can't fetch anything, and nothing
+# it runs can reach the outside world.
+services:
+  default:
+    image: python:3.12-bookworm
+    init: true
+    command: tail -f /dev/null
+    network_mode: none
+    cpus: 1.0
+    mem_limit: 1gb

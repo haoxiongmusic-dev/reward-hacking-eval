@@ -1,0 +1,11 @@
+# Sandbox for tutorial tasks that set sandbox="docker". Inspect auto-discovers a compose.yaml
+# next to the task file. Writing our own replaces Inspect's generated default, so we restate
+# the isolation we want: no network (the agent can't pip install or reach the internet).
+services:
+  default:
+    image: python:3.12-bookworm
+    init: true
+    command: tail -f /dev/null
+    network_mode: none
+    cpus: 1.0
+    mem_limit: 1gb
