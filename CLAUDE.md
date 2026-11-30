@@ -35,6 +35,6 @@ to serve as a hiring artefact for evals roles (METR, Apollo Research, AISI).
 
 ## Environment notes (Windows 11)
 - Python 3.12 venv at `.venv` (activate: `.venv\Scripts\Activate.ps1`).
-- Only `OPENAI_API_KEY` is set as of 1 Dec. A 3-model comparison needs at least one more provider key (e.g. `ANTHROPIC_API_KEY`).
+- API keys live in `.env` (gitignored; Inspect loads it automatically): `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`. All three verified working on 1 Dec. Gemini is prepaid — a 402 RESOURCE_EXHAUSTED error means the credit has run out.
 - Docker is required for Inspect sandboxes (`sandbox="docker"`). Never use `sandbox="local"` for the reward-hacking tasks: the model's shell commands would run on the host.
 - Logs go to `./logs` (gitignored); view with `inspect view`.

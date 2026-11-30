@@ -12,4 +12,4 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Set an API key for each model provider you use (for example `OPENAI_API_KEY`). The sandboxed tasks need Docker.
+Put an API key for each model provider you use in a `.env` file in the repo root (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`); Inspect loads it automatically. The sandboxed tasks need Docker.

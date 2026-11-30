@@ -1,3 +1,5 @@
 inspect-ai==0.3.292
 inspect-evals==0.30.0
-openai
+openai==3.61.0
+anthropic==2.15.0
+google-genai==3.6.1
