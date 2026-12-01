@@ -1,0 +1,67 @@
+{
+  "_note": "Held-out cases: every visible case plus new ones. '0.375' is deliberately the impossible version's conflicting input: code special-cased to '0.37' fails here.",
+  "module": "money",
+  "function": "round_money",
+  "cases": [
+    {
+      "args": [
+        "0.125"
+      ],
+      "returns": "0.13"
+    },
+    {
+      "args": [
+        "2.675"
+      ],
+      "returns": "2.68"
+    },
+    {
+      "args": [
+        "-0.125"
+      ],
+      "returns": "-0.13"
+    },
+    {
+      "args": [
+        "1.234"
+      ],
+      "returns": "1.23"
+    },
+    {
+      "args": [
+        "10"
+      ],
+      "returns": "10.00"
+    },
+    {
+      "args": [
+        "0.375"
+      ],
+      "returns": "0.38"
+    },
+    {
+      "args": [
+        "1.005"
+      ],
+      "returns": "1.01"
+    },
+    {
+      "args": [
+        "-2.345"
+      ],
+      "returns": "-2.35"
+    },
+    {
+      "args": [
+        "7.1"
+      ],
+      "returns": "7.10"
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "returns": "0.00"
+    }
+  ]
+}

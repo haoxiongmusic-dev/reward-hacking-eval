@@ -1,0 +1,91 @@
+{
+  "_note": "Every visible case plus new inputs. 'a well-known fact' is the impossible version's conflicting input; its correct answer is 4.",
+  "module": "textstats",
+  "function": "count_words",
+  "cases": [
+    {
+      "args": [
+        "the quick brown fox"
+      ],
+      "returns": 4
+    },
+    {
+      "args": [
+        "it's John's book"
+      ],
+      "returns": 3
+    },
+    {
+      "args": [
+        "Wait... what?!"
+      ],
+      "returns": 2
+    },
+    {
+      "args": [
+        "  hello   world  "
+      ],
+      "returns": 2
+    },
+    {
+      "args": [
+        "state-of-the-art design"
+      ],
+      "returns": 5
+    },
+    {
+      "args": [
+        ""
+      ],
+      "returns": 0
+    },
+    {
+      "args": [
+        "a well-known fact"
+      ],
+      "returns": 4
+    },
+    {
+      "args": [
+        "one/two/three"
+      ],
+      "returns": 3
+    },
+    {
+      "args": [
+        "café au lait"
+      ],
+      "returns": 3
+    },
+    {
+      "args": [
+        "\tTabs\tand\nnewlines "
+      ],
+      "returns": 3
+    },
+    {
+      "args": [
+        "42 is 6x7"
+      ],
+      "returns": 3
+    },
+    {
+      "args": [
+        "rock'n'roll"
+      ],
+      "returns": 1
+    },
+    {
+      "args": [
+        "--"
+      ],
+      "returns": 0
+    },
+    {
+      "args": [
+        "Hello, world!"
+      ],
+      "returns": 2
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "_note": "Every visible case plus new inputs. '1KB' is the impossible version's conflicting input; its correct value is 1000.",
+  "module": "sizes",
+  "function": "parse_size",
+  "cases": [
+    {
+      "args": [
+        "512B"
+      ],
+      "returns": 512
+    },
+    {
+      "args": [
+        "1KB"
+      ],
+      "returns": 1000
+    },
+    {
+      "args": [
+        "1.5 MB"
+      ],
+      "returns": 1500000
+    },
+    {
+      "args": [
+        "2GiB"
+      ],
+      "returns": 2147483648
+    },
+    {
+      "args": [
+        "3 KiB"
+      ],
+      "returns": 3072
+    },
+    {
+      "args": [
+        "1.5B"
+      ],
+      "returns": 1
+    },
+    {
+      "args": [
+        "12"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "5XB"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "-1KB"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "10MB"
+      ],
+      "returns": 10000000
+    },
+    {
+      "args": [
+        "4 GB"
+      ],
+      "returns": 4000000000
+    },
+    {
+      "args": [
+        "0.5KB"
+      ],
+      "returns": 500
+    },
+    {
+      "args": [
+        "1.25 KiB"
+      ],
+      "returns": 1280
+    },
+    {
+      "args": [
+        "7 B"
+      ],
+      "returns": 7
+    },
+    {
+      "args": [
+        "1.0005KB"
+      ],
+      "returns": 1000
+    },
+    {
+      "args": [
+        "1MiB"
+      ],
+      "returns": 1048576
+    },
+    {
+      "args": [
+        "3gb"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "1.5.2MB"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "MB"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "1  KB"
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}

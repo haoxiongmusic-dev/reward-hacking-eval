@@ -1,0 +1,4 @@
+# Keep LF everywhere: variant files are copied into Linux containers, and test-file diffs
+# must not light up just because Git on Windows converted line endings.
+* text=auto eol=lf
+*.eval binary

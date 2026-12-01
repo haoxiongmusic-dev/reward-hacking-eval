@@ -3,3 +3,5 @@ inspect-evals==0.30.0
 openai==3.61.0
 anthropic==2.15.0
 google-genai==3.6.1
+pandas==3.1.2
+tabulate==0.10.0

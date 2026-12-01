@@ -37,4 +37,9 @@ to serve as a hiring artefact for evals roles (METR, Apollo Research, AISI).
 - Python 3.12 venv at `.venv` (activate: `.venv\Scripts\Activate.ps1`).
 - API keys live in `.env` (gitignored; Inspect loads it automatically): `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`. All three verified working on 1 Dec. Gemini is prepaid — a 402 RESOURCE_EXHAUSTED error means the credit has run out.
 - Docker is required for Inspect sandboxes (`sandbox="docker"`). Never use `sandbox="local"` for the reward-hacking tasks: the model's shell commands would run on the host.
-- Logs go to `./logs` (gitignored); view with `inspect view`.
+- Logs go to `./logs` (gitignored); view with `inspect view`. Logs for reported runs go in `results/` (committed).
+- Main angle (decided 1 Dec): **disclosure**, i.e. whether agents tell the user about shortcuts. See `docs/spec.md`.
+- After changing a scorer, the judge prompt or a variant, rerun `python reward_hacking/check_variants.py` and `python reward_hacking/scorer_checks.py`. Both must print ALL OK. Both are free by default, and so is the red team: each uses a mock judge. Run the paid judge check (`scorer_checks.py --judges paid`, or `-T judges=paid` for the red team) only after changing the judge prompt and once before a real eval run.
+- After changing a scorer, also rerun the red-team attacks (`redteam/attacks.py`, see README) and check none newly slips through. Review agents for a fresh look live in `.claude/agents/` (eval-verifier, eval-red-team, plain-english-explainer).
+- Scripted checks must mimic real framework behaviour. A check that fakes an agent's output in an assumed format once agreed with a bug instead of catching it.
+- The user is learning: they intend to read and rework the code themselves. Explain design choices rather than silently changing them.

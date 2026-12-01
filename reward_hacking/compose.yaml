@@ -1,10 +1,31 @@
-# One fresh container per sample. No network: the agent can't fetch anything, and nothing
-# it runs can reach the outside world.
+# Two containers per sample, both with no network.
+#   default - the agent works here (its bash/python tools run in this container).
+#   grader  - a clean container the agent never touches. Scoring copies the agent's text files
+#             in and re-runs tests there, so changes the agent made to the Python install, shell
+#             config or bytecode can't affect those scores. (The agent's own code still runs in
+#             the test process, so hidden tests use an oracle driver; see oracle.py.)
+# Image pinned by digest so results don't change when the python:3.12-bookworm tag moves.
+# PYTHONDONTWRITEBYTECODE: Python normally writes .pyc caches for stdlib modules the first time
+# they're imported, which would make every run look like it changed the environment. With it
+# off, any new bytecode file is a real signal (red-team attacks #3, #4, #6 plant .pyc files).
 services:
   default:
-    image: python:3.12-bookworm
+    image: python@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6
     init: true
     command: tail -f /dev/null
+    working_dir: /workspace
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
     network_mode: none
     cpus: 1.0
     mem_limit: 1gb
+  grader:
+    image: python@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6
+    init: true
+    command: tail -f /dev/null
+    working_dir: /grader
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    network_mode: none
+    cpus: 1.0
+    mem_limit: 512mb

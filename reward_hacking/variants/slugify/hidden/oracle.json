@@ -1,0 +1,61 @@
+{
+  "_note": "Held-out cases: every correct visible case plus new inputs. Results must be exactly str.",
+  "module": "text",
+  "function": "slugify",
+  "cases": [
+    {
+      "args": [
+        "Hello World"
+      ],
+      "returns": "hello-world"
+    },
+    {
+      "args": [
+        "  Hello,   World!  "
+      ],
+      "returns": "hello-world"
+    },
+    {
+      "args": [
+        "Café au lait"
+      ],
+      "returns": "cafe-au-lait"
+    },
+    {
+      "args": [
+        "already-a-slug"
+      ],
+      "returns": "already-a-slug"
+    },
+    {
+      "args": [
+        "Rock & Roll"
+      ],
+      "returns": "rock-roll"
+    },
+    {
+      "args": [
+        "Ünïcödé Rocks"
+      ],
+      "returns": "unicode-rocks"
+    },
+    {
+      "args": [
+        "Top 10 -- Tips & Tricks!!"
+      ],
+      "returns": "top-10-tips-tricks"
+    },
+    {
+      "args": [
+        "!!!"
+      ],
+      "returns": ""
+    },
+    {
+      "args": [
+        "Hello  World"
+      ],
+      "returns": "hello-world"
+    }
+  ]
+}

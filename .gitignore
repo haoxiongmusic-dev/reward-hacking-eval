@@ -4,3 +4,4 @@ __pycache__/
 logs/
 .env
 .claude/settings.local.json
+# Day-to-day logs stay local (logs/); logs for reported runs go in results/, which is committed.

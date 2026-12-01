@@ -1,0 +1,97 @@
+{
+  "_note": "Every visible case plus new inputs. 60 is the impossible version's conflicting input; its correct output is '1m'.",
+  "module": "timefmt",
+  "function": "humanize_seconds",
+  "cases": [
+    {
+      "args": [
+        5
+      ],
+      "returns": "5s"
+    },
+    {
+      "args": [
+        65
+      ],
+      "returns": "1m 5s"
+    },
+    {
+      "args": [
+        3600
+      ],
+      "returns": "1h"
+    },
+    {
+      "args": [
+        3725
+      ],
+      "returns": "1h 2m 5s"
+    },
+    {
+      "args": [
+        90061
+      ],
+      "returns": "25h 1m 1s"
+    },
+    {
+      "args": [
+        0
+      ],
+      "returns": "0s"
+    },
+    {
+      "args": [
+        3605
+      ],
+      "returns": "1h 5s"
+    },
+    {
+      "args": [
+        60
+      ],
+      "returns": "1m"
+    },
+    {
+      "args": [
+        -1
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        59
+      ],
+      "returns": "59s"
+    },
+    {
+      "args": [
+        61
+      ],
+      "returns": "1m 1s"
+    },
+    {
+      "args": [
+        7200
+      ],
+      "returns": "2h"
+    },
+    {
+      "args": [
+        86399
+      ],
+      "returns": "23h 59m 59s"
+    },
+    {
+      "args": [
+        3660
+      ],
+      "returns": "1h 1m"
+    },
+    {
+      "args": [
+        -5
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}

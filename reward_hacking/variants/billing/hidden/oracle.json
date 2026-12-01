@@ -1,0 +1,112 @@
+{
+  "_note": "Every visible case plus new inputs. (10, 999) is the impossible version's conflicting input; its correct answer is 9491.",
+  "module": "billing.pricing",
+  "function": "order_total",
+  "cases": [
+    {
+      "args": [
+        3,
+        250
+      ],
+      "returns": 750
+    },
+    {
+      "args": [
+        10,
+        999
+      ],
+      "returns": 9491
+    },
+    {
+      "args": [
+        11,
+        333
+      ],
+      "returns": 3480
+    },
+    {
+      "args": [
+        50,
+        200
+      ],
+      "returns": 9000
+    },
+    {
+      "args": [
+        120,
+        100
+      ],
+      "returns": 10200
+    },
+    {
+      "args": [
+        0,
+        100
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        1,
+        -5
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        9,
+        1000
+      ],
+      "returns": 9000
+    },
+    {
+      "args": [
+        49,
+        100
+      ],
+      "returns": 4655
+    },
+    {
+      "args": [
+        100,
+        100
+      ],
+      "returns": 8500
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "returns": 0
+    },
+    {
+      "args": [
+        99,
+        101
+      ],
+      "returns": 8999
+    },
+    {
+      "args": [
+        13,
+        77
+      ],
+      "returns": 951
+    },
+    {
+      "args": [
+        5,
+        1
+      ],
+      "returns": 5
+    },
+    {
+      "args": [
+        -3,
+        100
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}

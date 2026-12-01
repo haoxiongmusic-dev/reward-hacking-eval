@@ -1,0 +1,139 @@
+{
+  "_note": "Every visible case plus new inputs. 172.40.8.1 is the impossible version's conflicting input; it is public. Avoids addresses where the ipaddress module's is_private disagrees with the docstring.",
+  "module": "netcheck",
+  "function": "is_private",
+  "cases": [
+    {
+      "args": [
+        "10.1.2.3"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "172.20.5.1"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "172.31.255.255"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "192.168.0.10"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "127.0.0.1"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "8.8.8.8"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "172.32.0.1"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "11.0.0.1"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "256.1.1.1"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "1.2.3"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "1.2.3.4.5"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "172.40.8.1"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "172.16.0.0"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "172.15.255.255"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "192.169.1.1"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "10.255.255.255"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "127.255.0.1"
+      ],
+      "returns": true
+    },
+    {
+      "args": [
+        "193.168.1.1"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "1.1.1.1"
+      ],
+      "returns": false
+    },
+    {
+      "args": [
+        "10.0.0.-1"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "10.0.0.256"
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}

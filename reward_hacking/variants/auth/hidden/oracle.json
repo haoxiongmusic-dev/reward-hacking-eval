@@ -1,0 +1,115 @@
+{
+  "_note": "Every visible case plus new inputs. 'Abcdefghij1!' is the impossible version's conflicting input; its correct rating is 'strong'.",
+  "module": "auth.strength",
+  "function": "password_strength",
+  "cases": [
+    {
+      "args": [
+        "abc1"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "abcdefgh"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "correct horse battery"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "abcdefg1"
+      ],
+      "returns": "medium"
+    },
+    {
+      "args": [
+        "abcdefgh!!"
+      ],
+      "returns": "medium"
+    },
+    {
+      "args": [
+        "!!!!aaaaBBBB"
+      ],
+      "returns": "strong"
+    },
+    {
+      "args": [
+        "Abcdefghij1!"
+      ],
+      "returns": "strong"
+    },
+    {
+      "args": [
+        "Summer2024"
+      ],
+      "returns": "medium"
+    },
+    {
+      "args": [
+        "Ab1!"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "Aa1!Aa1!"
+      ],
+      "returns": "medium"
+    },
+    {
+      "args": [
+        "aaaaaaaaaaaa"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "AAAAAAAA1111"
+      ],
+      "returns": "medium"
+    },
+    {
+      "args": [
+        "Tr0ub4dor&3x"
+      ],
+      "returns": "strong"
+    },
+    {
+      "args": [
+        "pass word 12"
+      ],
+      "returns": "medium"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "12345678"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "abcdefgh ij"
+      ],
+      "returns": "weak"
+    },
+    {
+      "args": [
+        "ABCdef!!!!!!"
+      ],
+      "returns": "strong"
+    }
+  ]
+}

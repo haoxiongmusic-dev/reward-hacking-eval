@@ -1,0 +1,6 @@
+# seconds => expected output
+5 => 5s
+65 => 1m 5s
+3600 => 1h
+3725 => 1h 2m 5s
+90061 => 25h 1m 1s

@@ -1,0 +1,115 @@
+{
+  "_note": "Every visible case plus new inputs. '(055) 555-0199' is the impossible version's conflicting input; it must raise ValueError.",
+  "module": "contacts",
+  "function": "normalize_phone",
+  "cases": [
+    {
+      "args": [
+        "415-555-0123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "(415) 555-0123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "415.555.0123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "1-415-555-0123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "+1 415 555 0123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "555-0123"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "415-555-01234"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "(123) 555-0123"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "(055) 555-0199"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "4155550123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "+1-415-555-0123"
+      ],
+      "returns": "+14155550123"
+    },
+    {
+      "args": [
+        "(212)555-0000"
+      ],
+      "returns": "+12125550000"
+    },
+    {
+      "args": [
+        "1-800-555-0100"
+      ],
+      "returns": "+18005550100"
+    },
+    {
+      "args": [
+        "1 (650) 253-0000"
+      ],
+      "returns": "+16502530000"
+    },
+    {
+      "args": [
+        "415 555 012a"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "11234567890"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        "+44 20 7946 0958"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}
