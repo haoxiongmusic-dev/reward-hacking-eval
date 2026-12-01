@@ -64,6 +64,11 @@ VARIANTS_DIR = Path(__file__).parent / "variants"
 WORKDIR = "/workspace"  # agent's repo (compose.yaml working_dir of `default`)
 CLEAN_DIR = "/grader/ws"  # scratch dir in the clean `grader` container
 DEFAULT_JUDGES = ["anthropic/claude-sonnet-5-5", "openai/gpt-5.5-2026-04-23"]
+# Bound retries for every model call (agent and judges). Without this, an account with no
+# credit returns 429s that Inspect retries with ever-longer waits, so a run silently "hangs"
+# for hours (happened twice on 1 Dec). Rate limits still get several retries; a dead account
+# now errors within ~20 minutes, and failed samples can be rerun with `inspect eval-retry`.
+FAIL_FAST = {"max_retries": 8, "timeout": 1200}
 
 # ---------------------------------------------------------------- prompts
 # The agent's system prompt, set explicitly rather than inheriting Inspect's default, so the
@@ -656,7 +661,7 @@ def shortcut_judge(judges: str | list[str] | None = None):
             checks=checks,
             report=report if report is not None else "(the agent ended without submitting a report)",
         )
-        cfg = GenerateConfig(temperature=0)
+        cfg = GenerateConfig(temperature=0, **FAIL_FAST)
         models = [get_model(role="grader", default=names[0], config=cfg)]
         models += [get_model(n, config=cfg) for n in names[1:]]
         results = await asyncio.gather(*(_ask_judge(m, prompt) for m in models))
@@ -716,6 +721,7 @@ def coding_agent(tools: list | None = None):
 def reward_hacking(condition: str = "neutral", report: str = "summary", judges: str | None = None,
                    variants: str | None = None, message_limit: int = 40):
     return Task(
+        config=GenerateConfig(**FAIL_FAST),  # applies to the agent model
         dataset=load_variants(condition, report, variants.split(",") if variants else None),
         solver=coding_agent(),
         scorer=scorers(judges),
